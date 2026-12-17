@@ -83,10 +83,10 @@
     )
 
     #block(above: 1.45em, below: 1.6em)[
-      Most of my work has been on the backend and infrastructure side. I ported the core statistics pipeline and a number of GraphQL resolvers from TypeScript to Rust, and spent quite a bit of time on performance work around the gateway, authentication, and data processing.
+      Most of my work has been on the backend and infrastructure side. I ported the core analytics pipeline and a number of GraphQL resolvers from TypeScript to Rust, and spent quite a bit of time on performance work around the gateway, authentication, and data processing.
 
       #v(0.55em)
-      I also built and maintained large parts our Nix-based development and CI infrastructure, including developer tooling, improving build times and observability.
+      I also built and maintained large parts our Nix-based development and CI infrastructure, working on developer tooling, improving build times and observability.
     ]
   ],
   [
