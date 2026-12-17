@@ -5,17 +5,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     flake-utils.url = "github:numtide/flake-utils";
-    crate2nix = {
-      url = "github:nix-community/crate2nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = {
     self,
     nixpkgs,
     flake-utils,
-    crate2nix,
     ...
   }:
     flake-utils.lib.eachDefaultSystem (system: let
@@ -23,23 +18,26 @@
         inherit system;
       };
 
-      cargoNix = crate2nix.tools.${system}.appliedCargoNix {
-        name = "site";
+      site = pkgs.rustPlatform.buildRustPackage {
+        pname = "site";
+        version = "0.1.0";
         src = ./.;
+        cargoLock.lockFile = ./Cargo.lock;
+        doCheck = false;
       };
-    in rec {
-      checks.site = cargoNix.rootCrate.build.override {
-        runTests = true;
+    in {
+      checks.site = site.overrideAttrs {
+        doCheck = true;
       };
 
-      packages = rec {
-        site = cargoNix.rootCrate.build;
+      packages = {
+        inherit site;
         default = site;
       };
 
       apps.default = {
         type = "app";
-        program = "${packages.site}/bin/site";
+        program = "${site}/bin/site";
       };
 
       devShells.default = pkgs.mkShell {
